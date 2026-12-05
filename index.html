@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Meritkollen – ditt meritvärde och gymnasievalet</title>
+  <meta name="description" content="Räkna ut ditt meritvärde, se vilka höjningar som ger mest, kolla behörigheten och förstå hur gymnasieantagningen fungerar. För åk 7–9.">
+  <meta name="skolappar:version" content="1.0.0">
+  <meta name="skolappar:updated" content="2026-12-04">
+  <meta name="theme-color" content="#2f4a7a">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <!-- Skolappar's snippet: anonymous counts of how the app is used, for its maker. Remove the line to opt out. -->
+  <script src="https://www.skolappar.org/kotten.js" defer></script></head>
+<body>
+  <main id="app" class="app">
+    <!-- Top left is Kotten's (Skolappar's home button): the bar starts to the right of it (style.css, .bar) -->
+    <header class="bar">
+      <button class="back" id="back" type="button" hidden aria-label="Tillbaka till stationerna">‹ Stationer</button>
+      <span class="score" id="score" aria-live="polite">⭐ 0</span>
+      <button class="icon" id="sound" type="button" aria-label="Ljud på" aria-pressed="true">🔊</button>
+    </header>
+
+    <section class="screen" id="home">
+      <h1>Meritkollen</h1>
+      <p class="lead">Hur räknas ditt meritvärde? Vilken höjning ger mest? Vad krävs för olika program – och varför ändras antagningspoängen varje år? Räkna, testa och se själv.</p>
+      <div class="stations">
+        <button class="station" data-go="rakna" type="button"><span class="emoji" aria-hidden="true">Σ</span><b>Räknaren</b><small>så räknas meritvärdet – max 320 eller 340</small><i id="star-rakna"></i></button>
+        <button class="station" data-go="omom" type="button"><span class="emoji" aria-hidden="true">↑</span><b>Vad händer om …?</b><small>vilken höjning ger mest poäng</small><i id="star-omom"></i></button>
+        <button class="station" data-go="beh" type="button"><span class="emoji" aria-hidden="true">✓</span><b>Behörig?</b><small>vilka program kan du söka</small><i id="star-beh"></i></button>
+        <button class="station" data-go="prog" type="button"><span class="emoji" aria-hidden="true">⇢</span><b>Programmen</b><small>18 program – vart leder de?</small><i id="star-prog"></i></button>
+        <button class="station" data-go="ant" type="button"><span class="emoji" aria-hidden="true">▮</span><b>Antagningen</b><small>platser, sökande och antagningspoäng</small><i id="star-ant"></i></button>
+        <button class="station" data-go="quiz" type="button"><span class="emoji" aria-hidden="true">?</span><b>Slutquiz</b><small>åtta frågor från alla stationer</small><i id="star-quiz"></i></button>
+      </div>
+      <div class="row homefoot">
+        <button class="ghost" data-go="info" type="button">För läraren</button>
+        <p class="fine">Gratis, utan konto och utan reklam. Betyg du fyller i stannar på den här enheten och skickas ingenstans. Regler enligt Skolverket och gymnasieantagningen. Läs mer på <a href="https://www.utbildningsinfo.se" target="_blank" rel="noopener">utbildningsinfo.se</a>.</p>
+      </div>
+    </section>
+
+    <!-- The stations: app.js builds the inside of each (the model to explore, then the challenge) -->
+    <section class="screen st" id="rakna" hidden></section>
+    <section class="screen st" id="omom" hidden></section>
+    <section class="screen st" id="beh" hidden></section>
+    <section class="screen st" id="prog" hidden></section>
+    <section class="screen st" id="ant" hidden></section>
+    <section class="screen st" id="quiz" hidden></section>
+
+    <section class="screen" id="info" hidden>
+      <h2>För läraren</h2>
+      <div class="card infocard">
+        <p><b>Meritkollen</b> tar gymnasievalet i åk 7–9 som utgångspunkt för matematik och samhällskunskap: att räkna med betygsvärden och medelvärden, att hitta den smartaste vägen till ett mål och att förstå hur utbildningsval hänger ihop med arbetslivet. Varje station börjar med en modell att utforska och slutar med en utmaning på 5–6 uppgifter. Fel svar ger en förklaring av just det misstaget, och missade uppgifter kommer tillbaka en gång i slutet av omgången.</p>
+        <h3>Det här tränar appen (Lgr22)</h3>
+        <ul class="lgr">
+          <li><b>MA.7-9.1.5</b> Metoder för beräkningar med tal i bråk- och decimalform vid överslagsräkning, huvudräkning och skriftlig beräkning. Användning av digitala verktyg vid beräkningar. <span>– meritvärden med 17,5 och 12,5, huvudräkning och överslag.</span></li>
+          <li><b>MA.7-9.4.4</b> Lägesmått och spridningsmått samt hur de används för bedömning av resultat vid statistiska undersökningar. <span>– medelvärde per ämne, median och medelvärde bland sökande.</span></li>
+          <li><b>MA.7-9.6.1</b> Strategier för att lösa matematiska problem i olika situationer och inom olika ämnesområden samt värdering av valda strategier och metoder. <span>– nå ett mål med så få betygshöjningar som möjligt.</span></li>
+          <li><b>SH.7-9.2.4</b> Arbetsmarknadens och arbetslivets förändringar och villkor, till exempel med avseende på lönebildning, arbetsmiljö och arbetsrätt. <span>– gymnasieprogrammen och vilka yrken och utbildningar de leder till.</span></li>
+        </ul>
+        <h3>Så kan du använda den i en lektion</h3>
+        <ol>
+          <li>Visa Räknaren på tavlan och låt klassen räkna ett påhittat betygskort för hand innan ni kontrollerar i modellen.</li>
+          <li>Eleverna arbetar i par med Vad händer om …? och Behörig? – varför ger F → E mest, och vad betyder det för planeringen i åk 9?</li>
+          <li>Avsluta med Antagningen: varför ändras antagningspoängen mellan åren? Koppla till studie- och yrkesvägledningen och utbildningsinfo.se.</li>
+        </ol>
+        <h3>Fakta och förenklingar</h3>
+        <p>Betygsvärden: A 20, B 17,5, C 15, D 12,5, E 10, F 0. Meritvärdet är summan av de 16 bästa betygen (högst 320) plus betyget i moderna språk som språkval som ett 17:e betyg (högst 340). Behörighet till yrkesprogram: godkänt i svenska eller svenska som andraspråk, engelska och matematik samt minst fem andra ämnen. Till högskoleförberedande program: samma tre och minst nio andra ämnen, där Ekonomi-, Humanistiska och Samhällsvetenskapsprogrammet kräver geografi, historia, religionskunskap och samhällskunskap bland dem, och Naturvetenskaps- och Teknikprogrammet biologi, fysik och kemi. Källa: Skolverket och gymnasieantagningen. Behörigheten räknas i appen på de 16 ämnena. Alla elever, skolor och antagningspoäng i appen är påhittade exempel; regler kan ändras – kontrollera alltid aktuella regler hos er gymnasieantagning.</p>
+        <p class="fine">Inget konto, ingen reklam. Stjärnor, ljudval och det eleven fyller i sparas bara på enheten.</p>
+      </div>
+    </section>
+  </main>
+  <script src="core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
